@@ -145,14 +145,42 @@ For detailed walkthroughs and manual boot-order guidance, see [`docs/installatio
 
 ## Boot Entry Order Requirements
 
-WINUNTU expects:
+WINUNTU v1.0.0 requires the first two **top-level** entries in `/boot/grub/grub.cfg` to be:
 
 - **Entry `0`**: Windows Boot Manager (`--class windows`) — default entry
 - **Entry `1`**: Ubuntu / GNU/Linux (`--class ubuntu` or `--class gnu-linux`)
 
 On a stock Ubuntu dual-boot installation, `/etc/grub.d/10_linux` runs before `/etc/grub.d/30_os-prober`, placing Ubuntu at entry `0` and Windows further down. **WINUNTU's installer intentionally refuses to reorder `/etc/grub.d/` scripts automatically.**
 
-See [`docs/installation.md#boot-entry-order-requirements`](docs/installation.md#boot-entry-order-requirements) for safe manual steps to place Windows first and verify `/boot/grub/grub.cfg` before running `install.sh`.
+### How to Manually Configure Windows as the First GRUB Entry
+
+1. **Inspect your current top-level GRUB entries (read-only)**:
+
+   ```bash
+   sudo grep -E '^menuentry[[:space:]]+' /boot/grub/grub.cfg | nl -v 0
+   ```
+
+2. **If Windows is not listed at all**, make sure `os-prober` is enabled:
+   - Edit `/etc/default/grub` and uncomment or add `GRUB_DISABLE_OS_PROBER=false`.
+   - Run `sudo update-grub` and re-run the inspection command in Step 1.
+
+3. **If Ubuntu is Entry `0` and Windows appears lower**, manually move the `os-prober` script ahead of `10_linux` (after backing up `/etc/grub.d/`):
+
+   ```bash
+   sudo cp -a /etc/grub.d /etc/grub.d.backup
+   sudo mv /etc/grub.d/30_os-prober /etc/grub.d/09_os-prober
+   sudo update-grub
+   ```
+
+4. **Verify the new order** before running `install.sh`:
+
+   ```bash
+   sudo grep -E '^menuentry[[:space:]]+' /boot/grub/grub.cfg | nl -v 0
+   ```
+
+   Confirm Entry `0` is Windows Boot Manager (`--class windows`) and Entry `1` is Ubuntu (`--class ubuntu` / `--class gnu-linux`).
+
+> **Caution:** Renaming `/etc/grub.d/30_os-prober` modifies a package-managed script path and may trigger `dpkg` prompts during future GRUB upgrades (or recreate `30_os-prober`, which would cause duplicate Windows entries until cleaned up). Keep an Ubuntu live USB handy and see [`docs/installation.md`](docs/installation.md#3-boot-entry-order-requirements) for full details.
 
 ---
 

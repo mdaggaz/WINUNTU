@@ -181,4 +181,58 @@ printf 'YES\n' | run_in_env "$C4" bash "${REPO_ROOT}/uninstall.sh" >/dev/null
 grep -q 'GRUB_THEME="/boot/grub/themes/other-theme/theme.txt"' "${C4}/etc/default/grub" || fail "uninstall.sh removed a non-WINUNTU GRUB_THEME!"
 pass "Test 8: uninstall.sh preserves unrelated third-party GRUB_THEME entries"
 
-printf '\nAll %d isolated tests passed.\n' 8
+# --- Test 9: Comprehensive preservation of unrelated GRUB settings & permissions ---
+C5="${TMP_ROOT}/case5"
+setup_env "$C5"
+cat > "${C5}/etc/default/grub" <<'RICHGRUB'
+# User custom header comment
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=0
+GRUB_DISTRIBUTOR=`( . /etc/os-release && echo ${NAME} )`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nvidia-drm.modeset=1"
+GRUB_CMDLINE_LINUX="intel_iommu=on"
+GRUB_DISABLE_OS_PROBER=false
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_DISABLE_RECOVERY="true"
+GRUB_INIT_TUNE="480 440 1"
+#GRUB_GFXMODE=640x480
+# Custom trailing comment
+RICHGRUB
+chmod 0644 "${C5}/etc/default/grub"
+orig_rich_hash="$(sha256sum "${C5}/etc/default/grub" | awk '{print $1}')"
+
+check_unrelated_lines() {
+    local target="$1"
+    local stage="$2"
+    grep -Fqx '# User custom header comment' "$target" || fail "${stage}: lost header comment"
+    # shellcheck disable=SC2016
+    grep -Fqx 'GRUB_DISTRIBUTOR=`( . /etc/os-release && echo ${NAME} )`' "$target" || fail "${stage}: lost GRUB_DISTRIBUTOR"
+    grep -Fqx 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash nvidia-drm.modeset=1"' "$target" || fail "${stage}: lost GRUB_CMDLINE_LINUX_DEFAULT"
+    grep -Fqx 'GRUB_CMDLINE_LINUX="intel_iommu=on"' "$target" || fail "${stage}: lost GRUB_CMDLINE_LINUX"
+    grep -Fqx 'GRUB_DISABLE_OS_PROBER=false' "$target" || fail "${stage}: lost GRUB_DISABLE_OS_PROBER"
+    grep -Fqx 'GRUB_GFXPAYLOAD_LINUX=keep' "$target" || fail "${stage}: lost GRUB_GFXPAYLOAD_LINUX"
+    grep -Fqx 'GRUB_DISABLE_RECOVERY="true"' "$target" || fail "${stage}: lost GRUB_DISABLE_RECOVERY"
+    grep -Fqx 'GRUB_INIT_TUNE="480 440 1"' "$target" || fail "${stage}: lost GRUB_INIT_TUNE"
+    grep -Fqx '#GRUB_GFXMODE=640x480' "$target" || fail "${stage}: modified commented #GRUB_GFXMODE"
+    grep -Fqx '# Custom trailing comment' "$target" || fail "${stage}: lost trailing comment"
+    [[ "$(stat -c '%a' "$target")" == "644" ]] || fail "${stage}: permissions changed from 644"
+}
+
+printf 'YES\n' | run_in_env "$C5" bash "${REPO_ROOT}/install.sh" >/dev/null
+check_unrelated_lines "${C5}/etc/default/grub" "install"
+
+printf 'YES\n' | run_in_env "$C5" bash "${REPO_ROOT}/install.sh" --timeout 12 >/dev/null
+check_unrelated_lines "${C5}/etc/default/grub" "reinstall"
+
+printf 'YES\n' | run_in_env "$C5" bash "${REPO_ROOT}/uninstall.sh" >/dev/null
+check_unrelated_lines "${C5}/etc/default/grub" "uninstall"
+! grep -q '^GRUB_THEME=' "${C5}/etc/default/grub" || fail "uninstall: GRUB_THEME not removed"
+
+printf 'YES\n' | run_in_env "$C5" bash "${REPO_ROOT}/restore.sh" --original >/dev/null
+check_unrelated_lines "${C5}/etc/default/grub" "restore --original"
+restored_rich_hash="$(sha256sum "${C5}/etc/default/grub" | awk '{print $1}')"
+[[ "$restored_rich_hash" == "$orig_rich_hash" ]] || fail "restore --original did not restore exact original /etc/default/grub bytes!"
+pass "Test 9: install, reinstall, uninstall, and restore preserve all unrelated GRUB settings and 0644 permissions"
+
+printf '\nAll %d isolated tests passed.\n' 9

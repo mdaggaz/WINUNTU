@@ -113,6 +113,14 @@ FORBIDDEN_PATTERNS = [
         re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b"),
         "Machine-specific UUID",
     ),
+    (
+        re.compile(r"\b(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})\b"),
+        "Private IPv4 address",
+    ),
+    (
+        re.compile(r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
+        "Personal email address",
+    ),
 ]
 
 TEXT_EXTENSIONS = {".md", ".txt", ".sh", ".py", ".yml", ".yaml", ".gitignore", ""}

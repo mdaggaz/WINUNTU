@@ -121,9 +121,7 @@ if ((LIST_ONLY == 1)); then
     exit 0
 fi
 
-for cmd in "$UPDATE_GRUB_CMD"; do
-    command -v "$cmd" >/dev/null 2>&1 || fail "Required command not found: ${cmd}"
-done
+command -v "$UPDATE_GRUB_CMD" >/dev/null 2>&1 || fail "Required command not found: ${UPDATE_GRUB_CMD}"
 
 resolve_backup_dir() {
     local candidate=""

@@ -26,23 +26,42 @@ The raster images under `theme/background.png`, `theme/icons/*.png`, and
   redistribution rights for all supplied artwork, including any embedded
   third-party visual elements, wallpapers, or brand imagery.
 
-## 3. Third-Party Trademarks and Visual Marks
+## 3. Third-Party Trademarks, Copyrighted Imagery, and Official Policies
 
 The supplied artwork visually depicts operating system names, logos, and
-community symbols for descriptive identification of dual-boot targets:
+community symbols for descriptive identification of dual-boot targets. Official
+brand policies govern public redistribution of these marks:
 
-- **Microsoft**, **Windows**, the Windows logo, and Windows wallpaper imagery
-  are trademarks or copyrighted works of Microsoft Corporation.
-- **Ubuntu** and the Ubuntu Circle of Friends logo are registered trademarks of
-  Canonical Ltd.
-- **Tux** (the Linux penguin) was originally created by Larry Ewing.
-- Additional visual motifs depicted in the background scene (such as the dragon
-  emblem) may correspond to third-party marks or artwork (for example, Kali
-  Linux marks owned by OffSec Services Limited).
+- **Microsoft / Windows**: Microsoft, Windows, the Windows logo, and default
+  Windows wallpaper imagery (including the Windows 11-style bloom artwork
+  visible on the left monitor) are proprietary trademarks and copyrighted works
+  of Microsoft Corporation. Microsoft's policies prohibit unauthorized
+  modification or public redistribution of Microsoft logos or copyrighted
+  wallpapers without written permission.
+  - [Microsoft Trademark and Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks)
+  - [Use of Microsoft Copyrighted Content](https://www.microsoft.com/en-us/legal/copyright)
+- **Canonical / Ubuntu**: Ubuntu and the Ubuntu Circle of Friends logo are
+  registered trademarks of Canonical Ltd. Canonical's Intellectual Property
+  Rights Policy separates trademark rights from open-source software licenses
+  and restricts redistribution that could imply endorsement or alter official
+  brand marks without permission.
+  - [Ubuntu Intellectual Property Rights Policy](https://ubuntu.com/legal/intellectual-property-policy)
+  - [Canonical Trademarks Overview](https://ubuntu.com/legal/trademarks)
+- **OffSec / Kali Linux**: Visual motifs resembling the Kali Linux dragon
+  emblem (visible on the hoodie and laptop screen in the scene) correspond to
+  trademarks owned by OffSec Services Limited. OffSec's Trademark Policy
+  prohibits unauthorized modification or misleading redistribution of the Kali
+  dragon mark.
+  - [Kali Linux Trademark Policy](https://www.kali.org/docs/policy/trademark/)
+- **Tux (Linux Penguin)**: Tux (visible on the right monitor) was created by
+  **Larry Ewing** using **The GIMP** (1996) and is freely usable and modifiable
+  provided Larry Ewing and The GIMP are acknowledged if asked. The word
+  "Linux" is a registered trademark of Linus Torvalds, managed by The Linux
+  Foundation.
 
 WINUNTU is an independent community project and is **not** affiliated with,
 endorsed by, or sponsored by Microsoft Corporation, Canonical Ltd., OffSec
-Services Limited, or the GNU GRUB project.
+Services Limited, The Linux Foundation, or the GNU GRUB project.
 
 ## 4. Upstream Technical Inspiration and Credits
 
