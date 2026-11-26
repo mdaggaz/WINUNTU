@@ -235,4 +235,26 @@ restored_rich_hash="$(sha256sum "${C5}/etc/default/grub" | awk '{print $1}')"
 [[ "$restored_rich_hash" == "$orig_rich_hash" ]] || fail "restore --original did not restore exact original /etc/default/grub bytes!"
 pass "Test 9: install, reinstall, uninstall, and restore preserve all unrelated GRUB settings and 0644 permissions"
 
-printf '\nAll %d isolated tests passed.\n' 9
+# --- Test 10: Accept live-style 'GNU/Linux' --class gnu-linux (no --class ubuntu) ---
+C6="${TMP_ROOT}/case6"
+setup_env "$C6"
+cat > "${C6}/boot/grub/grub.cfg" <<'GNULINUXCFG'
+set default="0"
+set gfxmode=1920x1080
+set timeout=10
+menuentry 'Windows Boot Manager (on /dev/nvme0n1p1)' --class windows --class os $menuentry_id_option 'osprober-efi-mock' {
+    chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}
+menuentry 'GNU/Linux' --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-mock' {
+    linux /boot/vmlinuz root=/dev/nvme0n1p2 ro
+}
+submenu 'Advanced options for GNU/Linux' $menuentry_id_option 'gnulinux-advanced-mock' {
+    menuentry 'GNU/Linux, with Linux 6.14' --class gnu-linux --class gnu --class os {
+        linux /boot/vmlinuz root=/dev/nvme0n1p2 ro
+    }
+}
+GNULINUXCFG
+run_in_env "$C6" bash "${REPO_ROOT}/install.sh" --dry-run >/dev/null
+pass "Test 10: install.sh --dry-run accepts Windows + GNU/Linux (--class gnu-linux) layout"
+
+printf '\nAll %d isolated tests passed.\n' 10

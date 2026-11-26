@@ -28,5 +28,5 @@ systems.
 
 - **1920×1080 only** in v1.0.0. Always verify `1920x1080` in GRUB `videoinfo` before installing.
 - Requires Windows Boot Manager as top-level GRUB entry `0` (`--class windows`) and Ubuntu / GNU/Linux as entry `1` (`--class ubuntu` or `--class gnu-linux`).
-- Hardware testing to date covers the author's Ubuntu 26.04.1 LTS / GRUB 2.14 laptop; management scripts have been verified via static checks and isolated temporary-directory tests.
-- **Licensing note**: Code, scripts, `theme.txt`, and documentation are licensed under the **MIT License**. Graphical assets under `theme/` and `docs/screenshots/` are **excluded** from the MIT License; see `NOTICE.md`.
+- Hardware testing to date covers the author's Ubuntu 26.04.1 LTS / GRUB 2.14 laptop (verified live `grub.cfg`: `set default="0"`, `set timeout=10`, `set gfxmode=1920x1080`, Entry `0` Windows Boot Manager `--class windows`, Entry `1` GNU/Linux `--class gnu-linux`); management scripts have been verified via static checks, ShellCheck v0.11.0, and isolated temporary-directory tests.
+- **Licensing & artwork note**: Code, scripts, `theme.txt`, and documentation are licensed under the **MIT License**. Graphical assets under `theme/` and `docs/screenshots/` are **excluded** from the MIT License, and their provenance/third-party trademark clearance has not yet been established; see `NOTICE.md`.

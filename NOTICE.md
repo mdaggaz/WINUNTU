@@ -12,19 +12,26 @@ source files:
 
 **Graphical assets are explicitly excluded from the MIT License.**
 
-## 2. Theme Artwork and Preview Images
+## 2. Theme Artwork, Provenance, and Preview Images
 
 The raster images under `theme/background.png`, `theme/icons/*.png`, and
-`docs/screenshots/*.jpg` were provided by the WINUNTU project creator.
+`docs/screenshots/*.jpg` are included for local theme operation and visual
+preview. **Their underlying authorship, origin, and public redistribution
+rights have not yet been independently established.**
 
-- No independent open-source redistribution or derivative-work license is
-  granted for these image files by the repository `LICENSE`.
-- If you fork or redistribute WINUNTU, verify that you hold appropriate rights
-  for any graphical assets you publish, or replace them with your own licensed
-  artwork.
-- Before public publication, the repository owner must verify ownership and
-  redistribution rights for all supplied artwork, including any embedded
-  third-party visual elements, wallpapers, or brand imagery.
+- The project maintainer makes **no claim of copyright ownership** over
+  unverified visual elements within these images and grants **no open-source
+  redistribution or derivative-work license** for them.
+- Technical provenance findings: the PNG assets contain no embedded license or
+  author metadata chunks (`tEXt`/`iTXt`/`zTXt`), and the JPEG previews contain
+  only standard resolution/orientation headers.
+- If you fork or redistribute WINUNTU, do **not** assume you may redistribute
+  these graphical assets; obtain independent clearance or replace them with
+  your own verified, properly licensed artwork.
+- **Public publication requirement**: Do not publish this repository publicly
+  with these raster assets until artwork provenance and third-party
+  trademark/copyright clearance have been resolved, or until the assets are
+  replaced with verified open-licensed artwork.
 
 ## 3. Third-Party Trademarks, Copyrighted Imagery, and Official Policies
 

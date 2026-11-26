@@ -81,7 +81,7 @@ To be completely transparent about what has and has not been verified:
 
 | Verification Area | Status | Details |
 | :--- | :--- | :--- |
-| **Real-hardware GRUB rendering** | **Tested on 1 system** | Verified on the author's laptop running **Ubuntu 26.04.1 LTS**, **GRUB 2.14**, UEFI GOP `1920x1080`, with Windows Boot Manager as entry `0` (`09_os-prober`) and Ubuntu as entry `1` (`10_linux`). |
+| **Real-hardware GRUB rendering** | **Tested on 1 system** | Verified on the author's laptop running **Ubuntu 26.04.1 LTS**, **GRUB 2.14**, UEFI GOP `1920x1080`, `set default="0"`, `set timeout=10`, with Windows Boot Manager (`--class windows`) as entry `0` (`09_os-prober`) and GNU/Linux / Ubuntu (`--class gnu-linux`) as entry `1` (`10_linux`). |
 | **Static asset & config checks** | **Automated** | Verified PNG signatures, CRCs, 1920×1080 dimensions, `theme.txt` directives, relative asset paths, and documentation consistency via [`tests/verify_project.py`](tests/verify_project.py). |
 | **Installer / restore / uninstall scripts** | **Isolated tests only** | Verified syntax (`bash -n`), dry-run mode, installation, reinstallation, boot-order rejection, rollback, restoration, and uninstallation in isolated temporary directories via [`tests/test_scripts_isolated.sh`](tests/test_scripts_isolated.sh). **Not yet tested across diverse third-party hardware.** |
 | **Other Ubuntu versions / distros / resolutions** | **Untested** | May require adjustments to `grub.cfg` generation, font paths, or `theme.txt` coordinates. |
