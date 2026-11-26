@@ -1,0 +1,25 @@
+name: Verify WINUNTU
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  static-and-isolated-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Bash syntax
+        run: bash -n install.sh uninstall.sh restore.sh tests/test_scripts_isolated.sh
+
+      - name: Run ShellCheck
+        run: shellcheck install.sh uninstall.sh restore.sh tests/test_scripts_isolated.sh
+
+      - name: Run project, PNG integrity, link, and privacy checks
+        run: python3 tests/verify_project.py
+
+      - name: Run isolated install/restore/uninstall tests
+        run: bash tests/test_scripts_isolated.sh

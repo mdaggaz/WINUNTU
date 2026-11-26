@@ -1,0 +1,21 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python test caches
+__pycache__/
+*.py[cod]
+
+# Local backups and build artifacts
+*.bak
+*.orig
+*.tmp
+dist/
+releases/
+*.zip
+*.tar.gz
